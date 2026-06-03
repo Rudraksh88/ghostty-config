@@ -41,3 +41,5 @@ window-inherit-working-directory = true
 #custom-shader = /home/rtx/Downloads/adaptive-cursor-trail-blaze.glsl
 #custom-shader = /home/rtx/Desktop/ghostty-cursor-shaders-main/cursor_warp.glsl
 #custom-shader = /home/rtx/Desktop/ghostty-cursor-shaders-main/ripple_cursor.glsl
+
+keybind = ctrl+shift+enter=new_split:auto

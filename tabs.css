@@ -19,13 +19,13 @@ headerbar {
   }
 
   tabbar {
-      background-color: rgba(18, 18, 18, 0.57);
+      background-color: rgba(18, 18, 18, 0.56);
       opacity: 1;
       border: none;
   }
 
   tabbar:backdrop {
-      background-color: rgba(18, 18, 18, 0);
+      background-color: rgba(0, 0, 0, 0);
       opacity: 1;
       border: none;
   }
