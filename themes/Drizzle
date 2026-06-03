@@ -1,0 +1,29 @@
+# Drizzle theme for Ghostty
+# Original by Rudraksh Tripathi, converted from Kitty format
+
+# Color palette
+palette = 0=#414d60
+palette = 1=#FB7185
+palette = 2=#BEF264
+palette = 3=#FDBA74
+palette = 4=#55bde7
+palette = 5=#f3a1de
+palette = 6=#99c9c0
+palette = 7=#d4d9e4
+palette = 8=#64748B
+palette = 9=#FB7185
+palette = 10=#BEF264
+palette = 11=#FDBA74
+palette = 12=#55bde7
+palette = 13=#f3a1de
+palette = 14=#99c9c0
+palette = 15=#f1f1f1
+
+# Base colors
+background = #121212
+#background = #080808
+foreground = #b6c2e0
+cursor-color = #d2daec
+cursor-text = #121212
+selection-background = #A8B6D0
+selection-foreground = #2E3440

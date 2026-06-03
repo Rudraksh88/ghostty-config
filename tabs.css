@@ -1,0 +1,108 @@
+headerbar {
+      margin: 0;
+      padding: 0;
+      min-height: 50px;
+      background-color: rgba(18, 18, 18, 0.57);
+      opacity: 1;
+      box-shadow: none;
+      border: none;
+  }
+
+  headerbar:backdrop {
+      margin: 0;
+      padding: 0;
+      min-height: 50px;
+      background-color: rgba(18, 18, 18, 0.81);
+      opacity: 1;
+      box-shadow: none;
+      border: none;
+  }
+
+  tabbar {
+      background-color: rgba(18, 18, 18, 0.57);
+      opacity: 1;
+      border: none;
+  }
+
+  tabbar:backdrop {
+      background-color: rgba(18, 18, 18, 0);
+      opacity: 1;
+      border: none;
+  }
+
+  /* kill the libadwaita scroll shadow under the tab bar */
+  .top-bar,
+  toolbarview > .top-bar {
+      background-color: rgba(18, 18, 18, 0.57);
+      opacity: 1;
+      box-shadow: none !important;
+      border: none;
+  }
+
+  .top-bar:backdrop,
+  toolbarview > .top-bar:backdrop {
+      background-color: rgba(18, 18, 18, 0.81);
+      opacity: 1;
+      box-shadow: none !important;
+      border: none;
+  }
+
+  tabbar,
+  tabbar:backdrop {
+      box-shadow: none !important;
+  }
+
+  tabbar > revealer > box,
+  tabbar:backdrop > revealer > box {
+      box-shadow: none !important;
+      border: none;
+  }
+
+  tabbar tabbox,
+  tabbar:backdrop tabbox {
+      min-height: 32px;
+      margin: 0;
+      margin-left: -4px;
+      margin-right: -4px;
+      background-color: transparent;
+  }
+
+  tabbar tabbox tab,
+  tabbar:backdrop tabbox tab {
+      margin: 2px 1px;
+      padding: 2px 5px;
+      color: #9ca3af;
+      border-radius: 4px;
+      background-color: transparent;
+      opacity: 1;
+      transition: background-color 0.2s ease;
+  }
+
+  tabbar tabbox tab:hover,
+  tabbar:backdrop tabbox tab:hover {
+      background-color: rgba(255, 255, 255, 0.03);
+  }
+
+  tabbar tabbox tab:selected,
+  tabbar:backdrop tabbox tab:selected {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+  }
+
+  tabbar tabbox tab label,
+  tabbar:backdrop tabbox tab label {
+      font-size: .99rem;
+      font-weight: 600;
+      letter-spacing: -.038em;
+      margin: 0 2px;
+      color: inherit;
+      opacity: 1;
+  }
+
+  tabbar tabbox tab:selected label,
+  tabbar:backdrop tabbox tab:selected label {
+      font-size: .99rem;
+      font-weight: 700;
+      letter-spacing: -.038em;
+      color: inherit;
+  }
