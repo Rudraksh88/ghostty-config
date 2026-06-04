@@ -293,3 +293,37 @@ headerbar {
   dialog listview.rich-list row .subtitle {
       color: rgba(255, 255, 255, 0.48);
   }
+
+  dialog.alert sheet,
+  dialog.alert .message-area,
+  dialog.alert .response-area,
+  dialog.alert .body-scrolled-window,
+  dialog.alert .body-scrolled-window > viewport {
+      background-color: rgba(0, 0, 0, 1);
+      color: #ffffffe0;
+      border: none;
+      outline: none;
+  }
+
+  dialog.alert label,
+  dialog.alert .heading-bin,
+  dialog.alert .body {
+      color: #ffffffe0;
+  }
+
+  dialog.alert .response-area > button {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffffe0;
+      border: none;
+      outline: none;
+  }
+
+  dialog.alert .response-area > button:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.9);
+  }
+
+  dialog.alert .response-area > button.destructive-action {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffffe0;
+  }
