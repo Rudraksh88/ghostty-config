@@ -305,6 +305,32 @@ headerbar {
       outline: none;
   }
 
+  dialog.alert sheet {
+      border-radius: 7px;
+      box-shadow: 0 1px 10px 0px rgba(0, 0, 0, 0.8);
+  }
+
+  dialog.alert .message-area {
+      padding: 12px 14px 6px 14px;
+      border-spacing: 5px;
+  }
+
+  dialog.alert .message-area.has-heading.has-body {
+      border-spacing: 4px;
+  }
+
+  dialog.alert .message-area > .heading-bin,
+  dialog.alert .message-area > .body,
+  dialog.alert .message-area > .child {
+      padding-left: 0px;
+      padding-right: 0px;
+  }
+
+  dialog.alert .response-area {
+      padding: 6px 8px 8px 8px;
+      border-spacing: 6px;
+  }
+
   dialog.alert label,
   dialog.alert .heading-bin,
   dialog.alert .body {
@@ -312,6 +338,10 @@ headerbar {
   }
 
   dialog.alert .response-area > button {
+      min-height: 24px;
+      min-width: 54px;
+      padding: 3px 10px;
+      border-radius: 4px;
       background-color: rgba(255, 255, 255, 0.1);
       color: #ffffffe0;
       border: none;
@@ -324,6 +354,19 @@ headerbar {
   }
 
   dialog.alert .response-area > button.destructive-action {
-      background-color: rgba(255, 255, 255, 0.1);
-      color: #ffffffe0;
+      background-color: rgba(185, 80, 80, 0.14);
+      color: #d78383;
+  }
+
+  dialog.alert .response-area > button.destructive-action label {
+      color: #d78383;
+  }
+
+  dialog.alert .response-area > button.destructive-action:hover {
+      background-color: rgba(185, 80, 80, 0.2);
+      color: #e09a9a;
+  }
+
+  dialog.alert .response-area > button.destructive-action:hover label {
+      color: #e09a9a;
   }
