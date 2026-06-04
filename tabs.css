@@ -130,13 +130,83 @@ headerbar {
 
   label.resize-overlay.background {
       padding: 3px 6px;
-      border-radius: 5px;
+      border-radius: 4px;
       box-shadow: 0 1px 10px 0px rgba(0, 0, 0, 0.3);
       background-color: rgba(0, 0, 0, 1);
       border: none;
       outline: none;
       color: #ffffffe0;
       font-size: 1rem;
+      font-family: JetBrainsMonoNF;
+      font-feature-settings: 'zero';
+      font-weight: 700;
+      letter-spacing: -.02em;
+  }
+
+  popover.menu.background {
+      padding: 0px;
+      border-radius: 7px;
+      box-shadow: 0 1px 10px 0px rgba(0, 0, 0, 0.8);
+      background-color: rgba(0, 0, 0, 1);
+      border: none;
+      outline: none;
+  }
+
+  popover.menu.background > contents {
+      padding: 5px 0px;
+      border-radius: 7px;
+      background-color: rgba(0, 0, 0, 1);
+      border: none;
+      outline: none;
+      box-shadow: none;
+  }
+
+  popover.menu box {
+      margin: 0px;
+      padding: 0px;
+  }
+
+  popover.menu.background arrow {
+      /*background-color: rgba(0, 0, 0, 1);*/
+      border: none;
+      width: 10px;
+  }
+
+  popover.menu modelbutton,
+  popover.menu button {
+      min-height: 24px;
+      margin: 0px 4px;
+      padding: 1px 9px;
+      border-radius: 4px;
+      background-color: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 1rem;
       font-weight: 500;
       letter-spacing: -.02em;
+      border: none;
+      outline: none;
+  }
+
+  popover.menu modelbutton:hover,
+  popover.menu button:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.9);
+  }
+
+  popover.menu modelbutton:disabled,
+  popover.menu button:disabled {
+      color: rgba(255, 255, 255, 0.34);
+  }
+
+  popover.menu label {
+      color: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      /*letter-spacing: -.02em;*/
+  }
+
+  popover.menu separator {
+      min-height: 1px;
+      margin: 5px 0px;
+      background-color: rgba(255, 255, 255, 0.06);
   }
