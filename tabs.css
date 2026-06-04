@@ -195,6 +195,18 @@ headerbar {
       color: rgba(255, 255, 255, 0.9);
   }
 
+  popover.menu check.left,
+  popover.menu radio.left,
+  popover.menu arrow.left {
+      min-width: 0px;
+      min-height: 0px;
+      margin-left: -10px;
+      margin-right: -8px;
+      padding-left: 0px;
+      padding-right: 0px;
+      opacity: 0;
+  }
+
   popover.menu modelbutton:disabled,
   popover.menu button:disabled {
       color: rgba(255, 255, 255, 0.34);
