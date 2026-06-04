@@ -106,3 +106,37 @@ headerbar {
       letter-spacing: -.038em;
       color: inherit;
   }
+
+  tooltip {
+      padding: 0px;
+      border-radius: 5px;
+      box-shadow: 0 1px 10px 0px rgba(0, 0, 0, 0.8);
+  }
+
+  tooltip.background {
+      background-color: rgba(0, 0, 0, 1);
+      /*border: 1px solid rgba(255, 255, 255, 0.08);*/
+      border:none;
+  }
+
+  tooltip * {
+      color: white;
+      padding: 2px 5px;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      color: #ffffffe0;
+  }
+
+  label.resize-overlay.background {
+      padding: 3px 6px;
+      border-radius: 5px;
+      box-shadow: 0 1px 10px 0px rgba(0, 0, 0, 0.3);
+      background-color: rgba(0, 0, 0, 1);
+      border: none;
+      outline: none;
+      color: #ffffffe0;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -.02em;
+  }
