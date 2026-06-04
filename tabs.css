@@ -319,6 +319,10 @@ headerbar {
       border-spacing: 4px;
   }
 
+  dialog.alert .message-area > .heading-bin {
+    font-size: .8rem;
+  }
+
   dialog.alert .message-area > .heading-bin,
   dialog.alert .message-area > .body,
   dialog.alert .message-area > .child {
@@ -335,6 +339,19 @@ headerbar {
   dialog.alert .heading-bin,
   dialog.alert .body {
       color: #ffffffe0;
+      font-family: Inter;
+      font-feature-settings: 'ss04', 'cv03', 'cv04', 'cpsp';
+  }
+
+  dialog.alert label {
+    font-weight: 700;
+    letter-spacing: -.025em;
+
+  }
+
+  dialog.alert .body {
+    letter-spacing: -.010em;
+    font-weight: 500;
   }
 
   dialog.alert .response-area > button {
@@ -346,6 +363,10 @@ headerbar {
       color: #ffffffe0;
       border: none;
       outline: none;
+  }
+
+  dialog.alert .response-area > button label {
+    letter-spacing: -.015rem;
   }
 
   dialog.alert .response-area > button:hover {
