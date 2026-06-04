@@ -221,6 +221,10 @@ headerbar {
       letter-spacing: -.015em;
   }
 
+  .surface popover.menu label {
+      margin-right: 30px;
+  }
+
   popover.menu accelerator {
       margin-left: 50px;
       color: rgba(255, 255, 255, 0.38);
