@@ -169,7 +169,6 @@ headerbar {
   popover.menu.background arrow {
       /*background-color: rgba(0, 0, 0, 1);*/
       border: none;
-      width: 10px;
   }
 
   popover.menu modelbutton,
@@ -209,4 +208,16 @@ headerbar {
       min-height: 1px;
       margin: 5px 0px;
       background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  toast {
+      background-color: rgba(0, 0, 0, 1);
+      color: #ffffffe0;
+      border: none;
+      outline: none;
+  }
+
+  toast * {
+      color: #ffffffe0;
+      letter-spacing: -.02em;
   }
