@@ -221,6 +221,11 @@ headerbar {
       letter-spacing: -.015em;
   }
 
+  popover.menu accelerator {
+      margin-left: 50px;
+      color: rgba(255, 255, 255, 0.38);
+   }
+
   popover.menu separator {
       min-height: 1px;
       margin: 4px 4px;
