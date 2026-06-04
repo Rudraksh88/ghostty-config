@@ -145,7 +145,7 @@ headerbar {
 
   popover.menu.background {
       padding: 0px;
-      border-radius: 7px;
+      border-radius: 80px;
       box-shadow: 0 1px 10px 0px rgba(0, 0, 0, 0.8);
       background-color: rgba(0, 0, 0, 1);
       border: none;
@@ -164,6 +164,7 @@ headerbar {
   popover.menu box {
       margin: 0px;
       padding: 0px;
+      border-radius: 80px;
   }
 
   popover.menu.background arrow {
@@ -180,7 +181,7 @@ headerbar {
       background-color: transparent;
       color: rgba(255, 255, 255, 0.78);
       font-size: 1rem;
-      font-weight: 500;
+      font-weight: 550;
       letter-spacing: -.02em;
       border: none;
       outline: none;
@@ -188,7 +189,7 @@ headerbar {
 
   popover.menu modelbutton:hover,
   popover.menu button:hover {
-      background-color: rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.1);
       color: rgba(255, 255, 255, 0.9);
   }
 
@@ -220,4 +221,75 @@ headerbar {
   toast * {
       color: #ffffffe0;
       letter-spacing: -.02em;
+  }
+
+  dialog toolbarview,
+  dialog headerbar,
+  dialog scrolledwindow,
+  dialog listview.rich-list {
+      background-color: rgba(0, 0, 0, 1);
+      color: #ffffffe0;
+      border: none;
+      outline: none;
+  }
+
+  dialog .command-palette-search,
+  dialog .command-palette-search text,
+  dialog .command-palette-search image {
+      background-color: #000000;
+      color: #ffffffe0;
+      border: none;
+      outline: none;
+  }
+
+  dialog .command-palette-search:focus,
+  dialog .command-palette-search:focus-within,
+  dialog .command-palette-search text:focus {
+      background-color: #000000;
+  }
+
+  dialog .command-palette-search {
+      padding-left: 0px;
+      margin-left: 0px;
+  }
+
+  dialog headerbar centerbox,
+  dialog headerbar centerbox box {
+      margin-left: 0px;
+      padding-left: 0px;
+  }
+
+  dialog .command-palette-search > image:first-child {
+      margin-left: 0px;
+  }
+
+  dialog .command-palette-search text {
+      padding-left: 0px;
+      margin-left: 0px;
+  }
+
+  dialog-host > dimming,
+  dialog-host dimming,
+  window dialog-host > dimming {
+      background-color: rgba(0, 0, 0, 0.65);
+      background-image: none;
+  }
+
+  dialog listview.rich-list row,
+  dialog listview.rich-list row label,
+  dialog listview.rich-list row shortcut {
+      background-color: transparent;
+      color: #ffffffe0;
+      border: none;
+      outline: none;
+  }
+
+  dialog listview.rich-list row:selected,
+  dialog listview.rich-list row:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.9);
+  }
+
+  dialog listview.rich-list row .subtitle {
+      color: rgba(255, 255, 255, 0.48);
   }
