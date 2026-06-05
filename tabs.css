@@ -516,6 +516,10 @@ headerbar {
       box-shadow: none;
   }
 
+  .search-overlay .linked {
+      border-spacing: 6px;
+  }
+
   .search-overlay button:hover {
       background-color: rgba(255, 255, 255, 0.14);
       color: rgba(255, 255, 255, 0.9);
