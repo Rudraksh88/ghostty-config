@@ -297,6 +297,15 @@ headerbar {
   dialog:not(.alert) .command-palette-search image {
       color: rgba(255, 255, 255, 0.48);
       margin-left: 0px;
+      transform: none;
+  }
+
+  dialog:not(.alert) .command-palette-search image:first-child {
+      transform: rotate(45deg);
+  }
+
+  dialog:not(.alert) .command-palette-search image:last-child {
+      transform: none;
   }
 
   dialog:not(.alert) .command-palette-search:focus,
@@ -304,7 +313,7 @@ headerbar {
       background-color: transparent;
       /*box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);*/
       outline: none;
-      margin-left: -35px;
+      margin-left: -36px;
   }
 
   dialog:not(.alert) .command-palette-search,
@@ -312,7 +321,7 @@ headerbar {
       background-color: transparent;
       /*box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);*/
       outline: none;
-      margin-left: -35px;
+      margin-left: -36px;
   }
 
   dialog:not(.alert) headerbar centerbox,
@@ -539,6 +548,22 @@ headerbar {
       color: #ffffffe0;
       border: none;
       outline: none;
+  }
+
+  .search-overlay entry image,
+  .search-overlay searchentry image {
+      color: rgba(255, 255, 255, 0.48);
+      transform: none;
+  }
+
+  .search-overlay entry image:first-child,
+  .search-overlay searchentry image:first-child {
+      transform: rotate(45deg);
+  }
+
+  .search-overlay entry image:last-child,
+  .search-overlay searchentry image:last-child {
+      transform: none;
   }
 
   .search-overlay entry:focus,
