@@ -33,7 +33,7 @@ headerbar {
   /* kill the libadwaita scroll shadow under the tab bar */
   .top-bar,
   toolbarview > .top-bar {
-      background-color: rgba(18, 18, 18, 0.57);
+      background-color: rgba(18, 18, 18, 0.58);
       opacity: 1;
       box-shadow: none !important;
       border: none;
@@ -176,7 +176,7 @@ headerbar {
   popover.menu button {
       min-height: 24px;
       margin: 1px 5px;
-      padding: 2px 10px;
+      padding: 1px 10px;
       border-radius: 4px;
       background-color: transparent;
       color: #ffffffe0;
@@ -379,9 +379,15 @@ headerbar {
     font-weight: 500;
   }
 
+  dialog.alert .message-area > .child {
+      margin-left: -6px;
+      margin-right: -6px;
+   }
+
   dialog.alert entry {
       min-height: 24px;
       padding: 3px 8px;
+      margin: 0px;
       border-radius: 4px;
       background-color: rgba(255, 255, 255, 0.08);
       color: #ffffffe0;
