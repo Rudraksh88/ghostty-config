@@ -110,13 +110,15 @@ headerbar {
   tooltip {
       padding: 0px;
       border-radius: 5px;
-      box-shadow: 0 1px 10px 0px rgba(0, 0, 0, 0.8);
+      box-shadow: none;
   }
 
   tooltip.background {
+      margin: 10px;
       background-color: rgba(0, 0, 0, 1);
       /*border: 1px solid rgba(255, 255, 255, 0.08);*/
       border:none;
+      box-shadow: 0 1px 10px 0px rgba(0, 0, 0, 0.8);
   }
 
   tooltip * {
