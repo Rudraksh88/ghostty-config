@@ -145,6 +145,29 @@ headerbar {
       letter-spacing: -.02em;
   }
 
+  label.url-overlay {
+      padding: 4px 13px;
+      border-radius: 100px;
+      margin: 10px;
+      box-shadow: 0 1px 10px 5px rgba(66, 66, 66, 0.2);
+      background-color: rgba(0, 0, 0, 1);
+      outline: none;
+      color: #ffffffe0;
+      font-size: 1rem;
+      font-family: Inter;
+      font-feature-settings: 'ss04', 'cv03', 'cv04', 'cpsp';
+      font-weight: 500;
+      letter-spacing: -.02em;
+  }
+
+  label.url-overlay.left {
+      border-radius: 100px;
+  }
+
+  label.url-overlay.right {
+      border-radius: 100px;
+  }
+
   popover.menu.background {
       padding: 6px;
       border-radius: 80px;
