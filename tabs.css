@@ -522,6 +522,16 @@ headerbar {
       color: rgba(255, 255, 255, 0.9);
   }
 
+  dialog.alert .response-area > button:focus,
+  dialog.alert .response-area > button:focus-visible,
+  dialog.alert .response-area > button:focus-within {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      outline: none;
+      box-shadow: none;
+      animation: dialog-button-focus-pulse 1.4s ease-in-out infinite;
+  }
+
   dialog.alert .response-area > button.destructive-action {
       background-color: rgba(185, 80, 80, 0.14);
       color: #d78383;
@@ -538,6 +548,46 @@ headerbar {
 
   dialog.alert .response-area > button.destructive-action:hover label {
       color: #e09a9a;
+  }
+
+  dialog.alert .response-area > button.destructive-action:focus,
+  dialog.alert .response-area > button.destructive-action:focus-visible,
+  dialog.alert .response-area > button.destructive-action:focus-within {
+      background-color: rgba(251, 113, 133, 0.18);
+      color: #ffd6dd;
+      outline: none;
+      box-shadow: none;
+      animation: dialog-destructive-button-focus-pulse 1.4s ease-in-out infinite;
+  }
+
+  dialog.alert .response-area > button.destructive-action:focus label,
+  dialog.alert .response-area > button.destructive-action:focus-visible label,
+  dialog.alert .response-area > button.destructive-action:focus-within label {
+      color: #ffd6dd;
+  }
+
+  @keyframes dialog-button-focus-pulse {
+      0%, 100% {
+          background-color: rgba(255, 255, 255, 0.12);
+          color: rgba(255, 255, 255, 0.82);
+      }
+
+      50% {
+          background-color: rgba(255, 255, 255, 0.2);
+          color: #ffffff;
+      }
+  }
+
+  @keyframes dialog-destructive-button-focus-pulse {
+      0%, 100% {
+          background-color: rgba(185, 80, 80, 0.16);
+          color: #d78383;
+      }
+
+      50% {
+          background-color: rgba(251, 113, 133, 0.24);
+          color: #ffd6dd;
+      }
   }
 
   .search-overlay.background {
