@@ -169,7 +169,8 @@ headerbar {
   }
 
   popover.menu.background {
-      padding: 6px;
+      /*padding: 8px;*/
+      padding: 0 8px 0 8px;
       border-radius: 80px;
       box-shadow: none;
       background-color: transparent;
