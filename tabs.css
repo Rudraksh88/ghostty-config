@@ -187,10 +187,24 @@ headerbar {
       box-shadow: 0 1px 10px 0px rgba(0, 0, 0, 0.8);
   }
 
-  popover.menu box {
+  popover.menu > contents > stack > box,
+  popover.menu > contents > scrolledwindow > viewport > stack > box {
       margin: 0px;
       padding: 0px;
       border-radius: 80px;
+  }
+
+  /* GtkScrolledWindow's min-height includes the hidden overlay scrollbar
+     (slider 26px + trough margins = 44px), which stretches short menus and
+     leaves the extra space below the last item. */
+  popover.menu scrollbar.vertical,
+  popover.menu scrollbar.vertical > range,
+  popover.menu scrollbar.vertical > range > trough {
+      min-height: 0px;
+  }
+
+  popover.menu scrollbar.vertical > range > trough > slider {
+      min-height: 8px;
   }
 
   popover.menu.background arrow {
