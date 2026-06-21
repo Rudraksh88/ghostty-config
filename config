@@ -9,6 +9,8 @@ font-family = JetBrainsMono NF
 font-style-bold = ExtraBold
 font-style = SemiBold
 font-feature = 'zero'
+# Render U+2733 as a text glyph instead of falling back to color emoji.
+font-codepoint-map = U+2733=DejaVu Sans Mono
 # font-feature = ss02,ss03,ss04,ss06,ss08,ss11 # for geist mono
 background-opacity = 0.81
 unfocused-split-opacity = 0.70
