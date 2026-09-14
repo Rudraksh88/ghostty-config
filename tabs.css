@@ -37,7 +37,7 @@ headerbar {
   /* kill the libadwaita scroll shadow under the tab bar */
   .top-bar,
   toolbarview > .top-bar {
-      background-color: rgba(18, 18, 18, 0.81);
+      background-color: rgba(18, 18, 18, 0.80);
       background-image: none;
       opacity: 1;
       box-shadow: none !important;
@@ -46,7 +46,7 @@ headerbar {
 
   .top-bar:backdrop,
   toolbarview > .top-bar:backdrop {
-      background-color: rgba(18, 18, 18, 0.81);
+      background-color: rgba(18, 18, 18, 0.80);
       background-image: none;
       opacity: 1;
       box-shadow: none !important;
@@ -131,7 +131,7 @@ headerbar {
 
   tooltip * {
       color: white;
-      padding: 2px 4px;
+      padding: 3px 5px;
       font-size: 1rem;
       font-weight: 500;
       letter-spacing: -.02em;
@@ -239,7 +239,7 @@ headerbar {
 
   popover.menu modelbutton:hover,
   popover.menu button:hover {
-      background-color: rgba(255, 255, 255, 0.1);
+      background-color: rgba(255, 255, 255, 0.11);
       color: rgba(255, 255, 255, 0.9);
   }
 
