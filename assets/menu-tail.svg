@@ -1,0 +1,5 @@
+<svg width="176" height="52" viewBox="0 0 44 13" xmlns="http://www.w3.org/2000/svg">
+  <!-- rounded tip at top centre, concave shoulders flaring into the menu edge.
+       Row 12..13 overlaps the menu box by 1px to avoid a hairline seam. -->
+  <path d="M0,12 C7,12 11.5,11 14.5,7.5 L19.6,1.6 C20.9,0.1 23.1,0.1 24.4,1.6 L29.5,7.5 C32.5,11 37,12 44,12 L44,13 L0,13 Z" fill="#000"/>
+</svg>
