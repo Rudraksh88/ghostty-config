@@ -1,0 +1,7 @@
+<svg width="288" height="52" viewBox="0 0 72 13" xmlns="http://www.w3.org/2000/svg">
+  <!-- same tail as menu-tail.svg (centre x=22) with 28px clear on the right.
+       Anchored `right`, the tip sits 50px from the popover's right edge, so
+       the whole tail incl. shoulders (22px half width) stays >= 14px shadow
+       extent + 7px corner radius + 7px slack inside the menu box. -->
+  <path d="M0,12 C7,12 11.5,11 14.5,7.5 L19.6,1.6 C20.9,0.1 23.1,0.1 24.4,1.6 L29.5,7.5 C32.5,11 37,12 44,12 L44,13 L0,13 Z" fill="#000"/>
+</svg>

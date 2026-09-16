@@ -46,6 +46,16 @@ headerbar {
       border-radius: 10px;
   }
 
+  window.csd.maximized,
+  window.csd.fullscreen,
+  window.csd.tiled,
+  window.csd.tiled-top,
+  window.csd.tiled-left,
+  window.csd.tiled-right,
+  window.csd.tiled-bottom {
+      border-radius: 0;
+  }
+
   window.csd:backdrop {
       box-shadow: 0 0 14px 6px transparent,
                   0 0 10px 5px rgba(0, 0, 0, 0.08),
@@ -118,18 +128,25 @@ headerbar {
   window tabbar tabbox,
   window tabbar:backdrop tabbox {
       min-height: 38px;
-      margin: 0 -1px 0 -3px;   /* AdwTabBox pads 3px start / 1px end in C */
+      margin: 0 0 0 -6px;      /* see tabboxchild below */
       padding: 0;
       opacity: 1;
       background-color: transparent;
   }
 
-  /* AdwTabBox allocates a 5px slot between tabs in C. Pull each tab 2px
-     left / 3px right so neighbours are contiguous, then let every tab paint
-     its own 1px right edge (the separator widgets are hidden below). */
+  /* Geometry measured on the real app (device px / 1.5):
+     AdwTabBox lays tabs out in C at x = 5, with a 5px slot between tabs and
+     5px reserved after the last one, and clips its children to its own
+     box (overflow hidden). Nothing else in the bar clips.
+     With +1px left / -6px right on each tab: neighbours are exactly
+     contiguous (b+6 == (b+5)+1), every tab paints a 1px RIGHT edge, the
+     rightmost tab's edge lands 1px past the tab box and is clipped away,
+     and the leftmost tab starts at x = 0 with no edge at all. Independent
+     of child order. tabbox margin-left -6 puts the first tab at the bar's
+     tab-area edge. */
   window tabbar tabbox > tabboxchild,
   window tabbar:backdrop tabbox > tabboxchild {
-      margin: 0 -3px 0 -2px;
+      margin: 0 -6px 0 1px;
       border-radius: 0;
       outline: none;
   }
@@ -214,10 +231,19 @@ headerbar {
       min-height: 0;
   }
 
-  /* new-tab / overview / menu buttons flush with the bar */
-  tabbar .start-action,
-  tabbar .end-action {
-      padding: 7px 4px;   /* 7 + 24 + 7 = 38 = tab height */
+  /* action bins: 7 + 24 + 7 = 38 = tab height. libadwaita zeroes the
+     inner padding with :dir() rules, so restate with the same specificity. */
+  window tabbar .start-action,
+  window tabbar .start-action:dir(ltr),
+  window tabbar .start-action:dir(rtl) {
+      padding: 7px 0;
+      margin: 0;
+  }
+
+  window tabbar .end-action,
+  window tabbar .end-action:dir(ltr),
+  window tabbar .end-action:dir(rtl) {
+      padding: 7px;
       margin: 0;
   }
 
@@ -231,9 +257,9 @@ headerbar {
   tabbar .end-action menubutton.flat > button {
       min-height: 24px;
       min-width: 24px;
-      padding: 0 3px;
-      margin: 0 1px;
-      border-radius: 5px;
+      padding: 0;
+      margin: 0;
+      border-radius: 4px;
       background: none;
       box-shadow: none;
       border: none;
@@ -365,6 +391,15 @@ headerbar {
       background-size: 44px 13px;
   }
 
+  /* maximized / fullscreen: the popup is slid left to stay on screen and
+     GTK moves the tail under the button, so anchor ours to the right */
+  window.maximized popover.menu.background,
+  window.fullscreen popover.menu.background {
+      background-image: url("file:///home/rtx/.config/ghostty/assets/menu-tail-right.svg");
+      background-position: right 13px;
+      background-size: 72px 13px;
+  }
+
   popover.menu.background > contents {
       padding: 4px 0px;
       border-radius: 7px;
@@ -426,8 +461,7 @@ headerbar {
   }
 
   popover.menu check.left,
-  popover.menu radio.left,
-  popover.menu arrow.left {
+  popover.menu radio.left {
       min-width: 0px;
       min-height: 0px;
       margin-left: -10px;
@@ -435,6 +469,16 @@ headerbar {
       padding-left: 0px;
       padding-right: 0px;
       opacity: 0;
+  }
+
+  /* submenu header: back arrow */
+  popover.menu modelbutton arrow.left {
+      min-width: 16px;
+      min-height: 16px;
+      margin-left: -4px;
+      margin-right: 6px;
+      opacity: 0.6;
+      color: inherit;
   }
 
   popover.menu modelbutton:disabled,
@@ -888,8 +932,15 @@ headerbar {
      inner image, so the colors go there; glyph hidden until hover. */
   windowcontrols {
       border-spacing: 9px;
-      margin-left: 12px;
-      margin-right: 8px;
+      margin: 0 14px;
+  }
+
+  /* the end-side controls are empty (all buttons sit on the left) */
+  windowcontrols.empty,
+  windowcontrols.end {
+      margin: 0;
+      border-spacing: 0;
+      min-width: 0;
   }
 
   windowcontrols > button,
@@ -941,6 +992,11 @@ headerbar {
   windowcontrols:hover > button > image {
       opacity: 0.6;
   }
+
+  windowcontrols:backdrop > button.close > image    { background-image: url("file:///home/rtx/.config/ghostty/assets/close-glyph-light.svg"); }
+  windowcontrols:backdrop > button.maximize > image { background-image: url("file:///home/rtx/.config/ghostty/assets/maximize-glyph-light.svg"); }
+  window.maximized windowcontrols:backdrop > button.maximize > image { background-image: url("file:///home/rtx/.config/ghostty/assets/restore-glyph-light.svg"); }
+  windowcontrols:backdrop > button.minimize > image { background-image: url("file:///home/rtx/.config/ghostty/assets/minimize-glyph-light.svg"); }
 
   /* unfocused window: grey dots */
   windowcontrols:backdrop > button,
