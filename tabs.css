@@ -1,3 +1,48 @@
+/* ── Tunables ──────────────────────────────────────────────────────────
+   GTK 4.16+ CSS custom properties. Edit here, not in the rules below. */
+:root {
+    /* bar */
+    --tabbar-height: 44px;
+    --tabbar-height-maximized: 38px;    /* used when window.maximized */
+    --tabbar-bg: rgba(18, 18, 18, 0.80);
+
+    /* pills */
+    --tab-height: 30px;                 /* pill height; centred in the bar */
+    --tab-radius: 5px;
+    --tab-gap: 5px;                     /* AdwTabBox hard-codes 5px; other
+                                           values are faked with margins */
+    --tab-padding-left: 10px;
+    --tab-padding-right: 6px;           /* close button sits here */
+    --tab-fg: #9ca3af;
+    --tab-fg-active: rgba(255, 255, 255, 0.9);
+    --tab-bg-hover: rgba(255, 255, 255, 0.05);
+    --tab-bg-active: rgba(255, 255, 255, 0.09);
+    --tab-bg-drag: rgba(255, 255, 255, 0.13);   /* drag icon, over --tabbar-bg */
+
+    /* traffic lights */
+    --tl-dot-size: 15.5px;
+    --tl-gap: 9px;                      /* between dots */
+    --tl-margin-left: 18px;             /* window edge ↔ first dot */
+    --tl-margin-right: 18px;            /* last dot ↔ first pill (visual; the
+                                           tab box's own 5px slot is subtracted) */
+    --tl-margin-left-maximized: 14px;   /* used when window.maximized */
+    --tl-margin-right-maximized: 14px;
+
+    /* end-side action button (three-dot menu) */
+    --action-size: 30px;
+    --action-radius: 5px;
+    --action-fg: rgba(255, 255, 255, 0.75);
+    --action-bg-hover: rgba(255, 255, 255, 0.00);
+}
+
+/* Maximized: different bar height and traffic-light margins. Pill margins and action-button padding
+   derive from --tabbar-height, so they re-centre automatically. */
+window.maximized {
+    --tabbar-height: var(--tabbar-height-maximized);
+    --tl-margin-left: var(--tl-margin-left-maximized);
+    --tl-margin-right: var(--tl-margin-right-maximized);
+}
+
 headerbar {
       margin: 0;
       padding: 0;
@@ -94,7 +139,7 @@ headerbar {
   /* kill the libadwaita scroll shadow under the tab bar */
   .top-bar,
   toolbarview > .top-bar {
-      background-color: rgba(18, 18, 18, 0.80);
+      background-color: var(--tabbar-bg);
       background-image: none;
       opacity: 1;
       box-shadow: none;
@@ -103,7 +148,7 @@ headerbar {
 
   .top-bar:backdrop,
   toolbarview > .top-bar:backdrop {
-      background-color: rgba(18, 18, 18, 0.80);
+      background-color: var(--tabbar-bg);
       background-image: none;
       opacity: 1;
       box-shadow: none;
@@ -123,31 +168,25 @@ headerbar {
       border: none;
   }
 
-  /* macOS "tabs" titlebar look: full-height, edge-to-edge tabs with thin
-     dividers. Selected tab blends with the bar, others sit darker. */
+  /* Islands / Safari-style pills: each tab is a 30px rounded pill sitting
+     in the 38px bar. The bar is the "sea"; inactive tabs are transparent,
+     hover is a faint wash, the selected tab is a raised "card". AdwTabBox
+     lays tabs out in C with a 5px slot before the first tab and between
+     neighbours, which is the pill gap. */
   window tabbar tabbox,
   window tabbar:backdrop tabbox {
-      min-height: 38px;
-      margin: 0 0 0 -6px;      /* see tabboxchild below */
+      min-height: var(--tabbar-height);
+      margin: 0;
       padding: 0;
       opacity: 1;
       background-color: transparent;
   }
 
-  /* Geometry measured on the real app (device px / 1.5):
-     AdwTabBox lays tabs out in C at x = 5, with a 5px slot between tabs and
-     5px reserved after the last one, and clips its children to its own
-     box (overflow hidden). Nothing else in the bar clips.
-     With +1px left / -6px right on each tab: neighbours are exactly
-     contiguous (b+6 == (b+5)+1), every tab paints a 1px RIGHT edge, the
-     rightmost tab's edge lands 1px past the tab box and is clipped away,
-     and the leftmost tab starts at x = 0 with no edge at all. Independent
-     of child order. tabbox margin-left -6 puts the first tab at the bar's
-     tab-area edge. */
   window tabbar tabbox > tabboxchild,
   window tabbar:backdrop tabbox > tabboxchild {
-      margin: 0 -6px 0 1px;
-      border-radius: 0;
+      margin: calc((var(--tabbar-height) - var(--tab-height)) / 2)
+              calc((var(--tab-gap) - 5px) / 2);
+      border-radius: var(--tab-radius);
       outline: none;
   }
 
@@ -169,28 +208,28 @@ headerbar {
 
   window tabbar tab,
   window tabbar:backdrop tab {
-      min-height: 38px;
+      min-height: var(--tab-height);
       margin: 0;
-      padding: 0 10px;
-      color: #9ca3af;
-      border-radius: 0;
-      background-color: rgba(0, 0, 0, 0.26);
-      box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
+      padding: 0 var(--tab-padding-right) 0 var(--tab-padding-left);
+      color: var(--tab-fg);
+      border-radius: var(--tab-radius);
+      background-color: transparent;
+      box-shadow: none;
       opacity: 1;
       transition: background-color 0.15s ease;
   }
 
   window tabbar tab:hover,
   window tabbar:backdrop tab:hover {
-      background-color: rgba(0, 0, 0, 0.16);
+      background-color: var(--tab-bg-hover);
   }
 
   window tabbar tab:selected,
   window tabbar tab:selected:hover,
   window tabbar tab:selected:active,
   window tabbar:backdrop tab:selected {
-      background-color: transparent;
-      color: rgba(255, 255, 255, 0.9);
+      background-color: var(--tab-bg-active);
+      color: var(--tab-fg-active);
   }
 
   window tabbar tabbox.single-tab tab,
@@ -210,8 +249,32 @@ headerbar {
       -gtk-icon-size: 0px;
   }
 
+  /* Drag icon. libadwaita renders the dragged tab in a separate `dnd`
+     toplevel (not under `window`), so restate the pill there. The icon
+     floats over arbitrary content, so paint the bar colour under the
+     active wash and keep a soft shadow. :root tokens still apply; the
+     window.maximized overrides do not (only --tabbar-height / --tl-*
+     change there, neither is used here). */
+  dnd tab {
+      min-height: var(--tab-height);
+      margin: 25px;                      /* room for the shadow */
+      padding: 0 var(--tab-padding-right) 0 var(--tab-padding-left);
+      border-radius: var(--tab-radius);
+      color: var(--tab-fg-active);
+      background-color: var(--tabbar-bg);
+      background-image: image(var(--tab-bg-drag));
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35),
+                  0 0 0 1px rgba(0, 0, 0, 0.10);
+  }
+
+  dnd tab indicator {
+      background: none;
+      min-height: 0;
+  }
+
   window tabbar tab label,
-  window tabbar:backdrop tab label {
+  window tabbar:backdrop tab label,
+  dnd tab label {
       font-size: .99rem;
       font-weight: 600;
       letter-spacing: -.038em;
@@ -221,7 +284,8 @@ headerbar {
   }
 
   window tabbar tab:selected label,
-  window tabbar:backdrop tab:selected label {
+  window tabbar:backdrop tab:selected label,
+  dnd tab label {
       font-weight: 700;
       color: inherit;
   }
@@ -231,19 +295,19 @@ headerbar {
       min-height: 0;
   }
 
-  /* action bins: 7 + 24 + 7 = 38 = tab height. libadwaita zeroes the
+  /* action bins: pad so --action-size is centred in --tabbar-height. libadwaita zeroes the
      inner padding with :dir() rules, so restate with the same specificity. */
   window tabbar .start-action,
   window tabbar .start-action:dir(ltr),
   window tabbar .start-action:dir(rtl) {
-      padding: 7px 0;
+      padding: calc((var(--tabbar-height) - var(--action-size)) / 2) 0;
       margin: 0;
   }
 
   window tabbar .end-action,
   window tabbar .end-action:dir(ltr),
   window tabbar .end-action:dir(rtl) {
-      padding: 7px;
+      padding: calc((var(--tabbar-height) - var(--action-size)) / 2);
       margin: 0;
   }
 
@@ -255,15 +319,15 @@ headerbar {
   tabbar .end-action > box > button.flat,
   tabbar .end-action menubutton > button,
   tabbar .end-action menubutton.flat > button {
-      min-height: 24px;
-      min-width: 24px;
+      min-height: var(--action-size);
+      min-width: var(--action-size);
       padding: 0;
       margin: 0;
-      border-radius: 4px;
+      border-radius: var(--action-radius);
       background: none;
       box-shadow: none;
       border: none;
-      color: rgba(255, 255, 255, 0.55);
+      color: var(--action-fg);
   }
 
   /* hide the new-tab split button (plus + dropdown arrow) and the tab
@@ -309,8 +373,8 @@ headerbar {
   tabbar .end-action > box > button.flat:hover,
   tabbar .end-action menubutton > button:hover,
   tabbar .end-action menubutton.flat > button:hover {
-      background-color: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.9);
+      background-color: var(--action-bg-hover);
+      color: var(--tab-fg-active);
   }
 
   tooltip {
@@ -931,8 +995,8 @@ headerbar {
      GtkWindowControls inside the tab bar). libadwaita draws the circle on the
      inner image, so the colors go there; glyph hidden until hover. */
   windowcontrols {
-      border-spacing: 9px;
-      margin: 0 14px;
+      border-spacing: var(--tl-gap);
+      margin: 0 calc(var(--tl-margin-right) - 5px) 0 var(--tl-margin-left);
   }
 
   /* the end-side controls are empty (all buttons sit on the left) */
@@ -957,7 +1021,7 @@ headerbar {
       background-color: transparent;
       background-repeat: no-repeat;
       background-position: center;
-      background-size: 15.5px 15.5px;   /* dot, drawn on the 16px button box */
+      background-size: var(--tl-dot-size) var(--tl-dot-size);   /* dot, drawn on the 16px button box */
   }
 
   /* layout is close,maximize,minimize -> red, yellow, green */
@@ -979,7 +1043,7 @@ headerbar {
       background-color: transparent;
       background-repeat: no-repeat;
       background-position: center;
-      background-size: 15.5px 15.5px;
+      background-size: var(--tl-dot-size) var(--tl-dot-size);
       opacity: 0;
       transition: opacity 150ms ease-in-out;
   }
