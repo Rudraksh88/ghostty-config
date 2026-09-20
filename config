@@ -52,5 +52,11 @@ progress-style = false
 #custom-shader = /home/rtx/Downloads/adaptive-cursor-trail-blaze.glsl
 #custom-shader = /home/rtx/Desktop/ghostty-cursor-shaders-main/cursor_warp.glsl
 #custom-shader = /home/rtx/Desktop/ghostty-cursor-shaders-main/ripple_cursor.glsl
-
+#custom-shader = /home/rtx/.config/ghostty/cursor_glide.glsl
 keybind = ctrl+shift+enter=new_split:auto
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = bell,notify
+notify-on-command-finish-after = 20s
+cursor-style-blink = true
+custom-shader-animation = always
+custom-shader = /home/rtx/.config/ghostty/cursor_warp.glsl
