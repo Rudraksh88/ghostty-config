@@ -25,8 +25,8 @@
     --tl-margin-left: 18px;             /* window edge ↔ first dot */
     --tl-margin-right: 18px;            /* last dot ↔ first pill (visual; the
                                            tab box's own 5px slot is subtracted) */
-    --tl-margin-left-maximized: 14px;   /* used when window.maximized */
-    --tl-margin-right-maximized: 14px;
+    --tl-margin-left-maximized: 16px;   /* used when window.maximized */
+    --tl-margin-right-maximized: 16px;
 
     /* end-side action button (three-dot menu) */
     --action-size: 30px;
