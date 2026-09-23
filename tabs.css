@@ -27,6 +27,9 @@
                                            tab box's own 5px slot is subtracted) */
     --tl-margin-left-maximized: 16px;   /* used when window.maximized */
     --tl-margin-right-maximized: 16px;
+    --tl-dot-inactive: rgba(255, 255, 255, 0.25);   /* unfocused window */
+    --tl-glyph-opacity: 0.6;            /* hover, focused (dark glyph on colour) */
+    --tl-glyph-opacity-inactive: .9;     /* hover, unfocused (light glyph) */
 
     /* end-side action button (three-dot menu) */
     --action-size: 30px;
@@ -1063,7 +1066,11 @@ headerbar {
   windowcontrols > button.minimize > image { background-image: url("file:///home/rtx/.config/ghostty/assets/minimize-glyph.svg"); }
 
   windowcontrols:hover > button > image {
-      opacity: 0.6;
+      opacity: var(--tl-glyph-opacity);
+  }
+
+  windowcontrols:backdrop:hover > button > image {
+      opacity: var(--tl-glyph-opacity-inactive);
   }
 
   windowcontrols:backdrop > button.close > image    { background-image: url("file:///home/rtx/.config/ghostty/assets/close-glyph-light.svg"); }
@@ -1071,10 +1078,27 @@ headerbar {
   window.maximized windowcontrols:backdrop > button.maximize > image { background-image: url("file:///home/rtx/.config/ghostty/assets/restore-glyph-light.svg"); }
   windowcontrols:backdrop > button.minimize > image { background-image: url("file:///home/rtx/.config/ghostty/assets/minimize-glyph-light.svg"); }
 
-  /* unfocused window: grey dots */
+  /* unfocused window: translucent white dots. -gtk-recolor treats the SVG as
+     symbolic and fills it with the button's `color`, alpha included. The
+     image child sets its own `color: transparent`, so this doesn't leak. */
   windowcontrols:backdrop > button,
   windowcontrols:backdrop > button.close,
   windowcontrols:backdrop > button.maximize,
   windowcontrols:backdrop > button.minimize {
-      background-image: url("file:///home/rtx/.config/ghostty/assets/inactive-dot.svg");
+      background-image: -gtk-recolor(url("file:///home/rtx/.config/ghostty/assets/inactive-dot.svg"));
+      color: var(--tl-dot-inactive);
+  }
+
+  /* libadwaita dims the whole unfocused top bar with
+     `toolbarview > .top-bar:backdrop > windowhandle { filter: opacity(0.5) }`,
+     which greyed the dots and capped glyphs at half opacity. Lift it and dim
+     the tab strip and menu button directly instead (same look for those). */
+  window toolbarview > .top-bar:backdrop > windowhandle {
+      filter: none;
+  }
+
+  window toolbarview > .top-bar tabbar .box:backdrop > scrolledwindow,
+  window toolbarview > .top-bar tabbar .box:backdrop > .end-action {
+      filter: opacity(0.5);
+      transition: filter 200ms ease-out;
   }
