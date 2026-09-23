@@ -136,6 +136,15 @@ headerbar {
       border: none;
   }
 
+  /* With a flat top bar, AdwToolbarView adds .undershoot-top and Adwaita
+     shades the terminal's scrolledwindow edge (1px line + 4px gradient)
+     once it has scrollback above the viewport. */
+  window toolbarview.undershoot-top scrolledwindow > undershoot.top,
+  window toolbarview.undershoot-bottom scrolledwindow > undershoot.bottom {
+      background: none;
+      box-shadow: none;
+  }
+
   /* kill the libadwaita scroll shadow under the tab bar */
   .top-bar,
   toolbarview > .top-bar {
