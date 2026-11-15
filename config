@@ -36,6 +36,7 @@ window-save-state = always
 background-opacity-cells = true
 gtk-single-instance=detect
 gtk-custom-css=~/.config/ghostty/tabs.css
+gtk-custom-css=~/.config/ghostty/glass-buttons.css
 custom-shader-animation = true
 window-inherit-working-directory = false
 tab-inherit-working-directory = true

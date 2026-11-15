@@ -1,0 +1,57 @@
+/* macOS glass traffic lights, matching the KustomSierraBreeze decoration's
+   Glass highlights. Loaded after tabs.css, whose layout, glyphs and sizes it
+   keeps; it only swaps the dots.
+
+   To go back to the flat dots, comment out the
+   `gtk-custom-css=~/.config/ghostty/glass-buttons.css` line in
+   ~/.config/ghostty/config.
+
+   The SVGs in assets/glass are generated to match the decoration at the
+   15.5px dot size and 1.5x scale. GTK's SVG loader has no plus-lighter, so
+   the light the decoration adds to its rims is baked into their colours.
+
+   Each button lights up a little while the pointer is over it and dims a
+   little while it is pressed. That follows the button itself, while the
+   glyphs keep coming up for the whole cluster. */
+
+window windowcontrols > button {
+    transition: background-image 150ms linear;
+}
+
+/* tabs.css dims a pressed button; the pressed artwork does that now. */
+window windowcontrols > button:active {
+    opacity: 1;
+}
+
+/* layout is close,maximize,minimize -> red, yellow, green */
+window windowcontrols > button.close    { background-image: url("file:///home/rtx/.config/ghostty/assets/glass/red-idle.svg"); }
+window windowcontrols > button.maximize { background-image: url("file:///home/rtx/.config/ghostty/assets/glass/yellow-idle.svg"); }
+window windowcontrols > button.minimize { background-image: url("file:///home/rtx/.config/ghostty/assets/glass/green-idle.svg"); }
+
+window windowcontrols > button.close:hover    { background-image: url("file:///home/rtx/.config/ghostty/assets/glass/red-hover.svg"); }
+window windowcontrols > button.maximize:hover { background-image: url("file:///home/rtx/.config/ghostty/assets/glass/yellow-hover.svg"); }
+window windowcontrols > button.minimize:hover { background-image: url("file:///home/rtx/.config/ghostty/assets/glass/green-hover.svg"); }
+
+window windowcontrols > button.close:active    { background-image: url("file:///home/rtx/.config/ghostty/assets/glass/red-pressed.svg"); }
+window windowcontrols > button.maximize:active { background-image: url("file:///home/rtx/.config/ghostty/assets/glass/yellow-pressed.svg"); }
+window windowcontrols > button.minimize:active { background-image: url("file:///home/rtx/.config/ghostty/assets/glass/green-pressed.svg"); }
+
+/* Unfocused window: the decoration's translucent white glass, in place of
+   tabs.css's recoloured dot. */
+window windowcontrols:backdrop > button.close,
+window windowcontrols:backdrop > button.maximize,
+window windowcontrols:backdrop > button.minimize {
+    background-image: url("file:///home/rtx/.config/ghostty/assets/glass/inactive-idle.svg");
+}
+
+window windowcontrols:backdrop > button.close:hover,
+window windowcontrols:backdrop > button.maximize:hover,
+window windowcontrols:backdrop > button.minimize:hover {
+    background-image: url("file:///home/rtx/.config/ghostty/assets/glass/inactive-hover.svg");
+}
+
+window windowcontrols:backdrop > button.close:active,
+window windowcontrols:backdrop > button.maximize:active,
+window windowcontrols:backdrop > button.minimize:active {
+    background-image: url("file:///home/rtx/.config/ghostty/assets/glass/inactive-pressed.svg");
+}
