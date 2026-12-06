@@ -13,23 +13,39 @@
    pill height are tuned there, not here; rerun it after changing a value.
 
    The tabs are a fixed size, so each image is drawn 1:1 in device pixels.
-   That ties them to the 1.5x display scale and to --tab-width and
-   --tab-height below: change those and rerun tabgen.py with the new sizes.
-   The tab box must sit on whole device pixels, so its offset in the bar,
-   (bar - box) / 2, is even: a 32px box in the 44px bar (the 30px pill
-   inside it is placed by tabgen.py), and 30 in the 38px maximized bar.
-   Across, tabs are libadwaita's 215px with its 5px gap: a 220px step, so
-   every tab lands on the same pixel phase. 215px is 322.5 device px; the
-   images are 323 (215.333px), anchored left, with a 322px pill in them.
+   That ties them to the 1.5x display scale and to the sizes below. After
+   changing one, set the same in tabgen.py and rerun it: it checks this
+   file's widths against its own and prints the lines to use.
+
+   Height: the tab box must sit on whole device pixels, so its offset in
+   the bar, (bar - box) / 2, is even: a 32px box in the 44px bar (the 30px
+   pill inside it is placed by tabgen.py), and 30 in the 38px maximized bar.
+
+   Width: libadwaita caps tabs at 215px unless they expand (gtk-wide-tabs =
+   true in config). Expanded, they share the strip's width, and
+   ghostty-tabs.py sizes the strip to its tabs, so each is exactly
+   --glass-tab-width; without the launcher they would fill the bar and
+   stretch the images. Keep the width odd: with libadwaita's 5px gap the
+   step is then even, so every tab lands on the same device pixel phase.
+   An odd width is half a device pixel over (255px = 382.5), so the images
+   are rounded up (--glass-tab-image-width: 383 px = 255.333px), anchored
+   left, with a 382px pill in them.
    Don't add horizontal margins to tabboxchild: libadwaita then gives the
    tab less than its width and clips its right edge.
 
    A capsule track behind the tabs was tried and dropped: its circular ends
    (CSS can't draw a squircle) didn't sit with the pill's. */
 
+/* Tab width: tabgen.py WIDTH, odd; the image is ceil(WIDTH x 1.5) / 1.5.
+   Both are used here and by the drag icon below. */
+:root {
+    --glass-tab-width: 255px;
+    --glass-tab-image-width: 255.333px;
+}
+
 /* Higher specificity than tabs.css's :root and window.maximized tunables. */
 window.window {
-    --tab-width: 215px;                 /* tabgen.py WIDTH; libadwaita's own width */
+    --tab-width: var(--glass-tab-width);
     --tab-height: 32px;                 /* tab box: tabgen.py HEIGHTS[''][0] */
 }
 
@@ -49,7 +65,7 @@ window tabbar:backdrop tab {
     border-radius: 0;
     background-repeat: no-repeat;
     background-position: left center;
-    background-size: 215.333px 100%;    /* 323 device px: tabgen.py */
+    background-size: var(--glass-tab-image-width) 100%;
 }
 
 window tabbar tab:hover,
@@ -77,27 +93,19 @@ window.maximized tabbar tab:selected:active {
     background-image: url("file:///home/rtx/.config/ghostty/assets/glass/tab-active-maximized.png");
 }
 
-/* One tab spans the whole bar: no pill, as in tabs.css. */
-window tabbar tabbox.single-tab tab,
-window tabbar tabbox.single-tab tab:hover {
-    background-color: transparent;
-    background-image: none;
-    box-shadow: none;
-}
-
 /* The drag icon floats over arbitrary content, so its image has the bar
    colour baked in. Its 12px clip radius sits inside the squircle (which
    reaches 3.8px in from the box corner at 45 degrees), so the shadow
    rounds with it and the image isn't cut. Not under `window`, so the
    window.window sizes don't apply: it is always the normal size. */
 dnd tab {
-    min-width: calc(215px - var(--tab-padding-left) - var(--tab-padding-right));
+    min-width: calc(var(--glass-tab-width) - var(--tab-padding-left) - var(--tab-padding-right));
     min-height: 32px;
     border-radius: 12px;
     background-color: transparent;
     background-image: url("file:///home/rtx/.config/ghostty/assets/glass/tab-drag.png");
     background-repeat: no-repeat;
     background-position: left center;
-    background-size: 215.333px 100%;
+    background-size: var(--glass-tab-image-width) 100%;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }

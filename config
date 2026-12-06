@@ -1,4 +1,5 @@
 theme = Drizzle
+gtk-wide-tabs = true
 window-theme = dark
 window-padding-x = 12
 window-padding-y = 10

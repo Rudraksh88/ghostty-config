@@ -44,14 +44,16 @@ the dark bar the difference is small.
 
 usage: tabgen.py [outdir]   (default: this script's directory)
 """
+import math
 import os
+import re
 import sys
 
 import numpy as np
 from PIL import Image
 
 SCALE = 1.5                      # device px per logical px
-WIDTH = 215                      # --tab-width in glass-tabs.css (libadwaita's own width)
+WIDTH = 255                      # --glass-tab-width in glass-tabs.css; odd (see there)
 # Per image: (box, pill) heights. The box is --tab-height in glass-tabs.css.
 HEIGHTS = {'': (32, 30), '-maximized': (30, 30)}
 
@@ -262,6 +264,35 @@ def render(box_w, box_h, h, kind):
     return Image.fromarray(out, 'RGBA')
 
 
+def check_css():
+    """Warn when glass-tabs.css's widths don't match WIDTH: GTK would scale
+    the images, and the pill came out squeezed and crooked."""
+    css_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'glass-tabs.css')
+    image_width = math.ceil(WIDTH * SCALE - 1e-9) / SCALE
+    want = {'--glass-tab-width': '%gpx' % WIDTH,
+            '--glass-tab-image-width': '%.3fpx' % image_width}
+    try:
+        css = open(css_path).read()
+    except OSError as error:
+        print('tabgen: could not read %s: %s' % (css_path, error), file=sys.stderr)
+        return
+    ok = True
+    for name, value in want.items():
+        found = re.search(r'%s:\s*([0-9.]+)px' % re.escape(name), css)
+        if not found or abs(float(found.group(1)) - float(value[:-2])) > 0.002:
+            ok = False
+            print('tabgen: glass-tabs.css has %s: %s, the images need %s'
+                  % (name, found.group(1) + 'px' if found else '(missing)', value), file=sys.stderr)
+    if WIDTH % 2 == 0:
+        ok = False
+        print('tabgen: WIDTH %d is even; with libadwaita\'s 5px gap every other tab'
+              ' lands half a device pixel off. Use an odd width.' % WIDTH, file=sys.stderr)
+    if not ok:
+        print('tabgen: in glass-tabs.css :root, set\n    %s: %s;\n    %s: %s;'
+              % ('--glass-tab-width', want['--glass-tab-width'],
+                 '--glass-tab-image-width', want['--glass-tab-image-width']), file=sys.stderr)
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
     os.makedirs(out, exist_ok=True)
@@ -269,6 +300,7 @@ def main():
         render(WIDTH, box_h, h, 'active').save(os.path.join(out, 'tab-active%s.png' % suffix))
         render(WIDTH, box_h, h, 'hover').save(os.path.join(out, 'tab-hover%s.png' % suffix))
     render(WIDTH, *HEIGHTS[''], 'drag').save(os.path.join(out, 'tab-drag.png'))
+    check_css()
 
 
 if __name__ == '__main__':
