@@ -8,6 +8,7 @@
 
     /* pills */
     --tab-height: 30px;                 /* pill height; centred in the bar */
+    --tab-width: 215px;                 /* native non-wide pill width */
     --tab-radius: 5px;
     --tab-gap: 5px;                     /* AdwTabBox hard-codes 5px; other
                                            values are faked with margins */
@@ -20,18 +21,18 @@
     --tab-bg-drag: rgba(255, 255, 255, 0.13);   /* drag icon, over --tabbar-bg */
 
     /* traffic lights */
-    --tl-dot-size: 15.5px;
+    --tl-dot-size: 16px;
     --tl-gap: 9px;                      /* between dots */
-    --tl-margin-left: 18px;             /* window edge ↔ first dot */
-    --tl-margin-right: 18px;            /* last dot ↔ first pill (visual; the
+    --tl-margin-left: 19px;             /* window edge ↔ first dot */
+    --tl-margin-right: 19px;            /* last dot ↔ first pill (visual; the
                                            tab box's own 5px slot is subtracted) */
     --tl-margin-left-maximized: 16px;   /* used when window.maximized */
     --tl-margin-right-maximized: 16px;
     --tl-dot-inactive: rgba(255, 255, 255, 0.25);   /* unfocused window */
     --tl-glyph-opacity: 0.6;            /* hover, focused (dark glyph on colour) */
-    --tl-glyph-opacity-inactive: .9;     /* hover, unfocused (light glyph) */
+    --tl-glyph-opacity-inactive: .6;     /* hover, unfocused (light glyph) */
 
-    /* end-side action button (three-dot menu) */
+    /* end-side action buttons (new tab and three-dot menu) */
     --action-size: 30px;
     --action-radius: 5px;
     --action-fg: rgba(255, 255, 255, 0.75);
@@ -231,6 +232,13 @@ headerbar {
       transition: background-color 0.15s ease;
   }
 
+  /* The layout overlay sizes the strip to its tabs. Preserve the native
+     215px pills instead of collapsing them to their 134px natural request.
+     CSS min-width excludes the padding; pinned tabs keep their compact size. */
+  window tabbar tab:not(.pinned) {
+      min-width: calc(var(--tab-width) - var(--tab-padding-left) - var(--tab-padding-right));
+  }
+
   window tabbar tab:hover,
   window tabbar:backdrop tab:hover {
       background-color: var(--tab-bg-hover);
@@ -287,9 +295,10 @@ headerbar {
   window tabbar tab label,
   window tabbar:backdrop tab label,
   dnd tab label {
-      font-size: .99rem;
+      font-size: .98rem;
       font-weight: 600;
-      letter-spacing: -.038em;
+      font-family: SF Pro;
+      letter-spacing: -.03em;
       margin: 0 2px;
       color: inherit;
       opacity: 1;
@@ -298,7 +307,7 @@ headerbar {
   window tabbar tab:selected label,
   window tabbar:backdrop tab:selected label,
   dnd tab label {
-      font-weight: 700;
+      font-weight: 600;
       color: inherit;
   }
 
@@ -342,8 +351,8 @@ headerbar {
       color: var(--action-fg);
   }
 
-  /* hide the new-tab split button (plus + dropdown arrow) and the tab
-     overview toggle; keybinds cover both */
+  /* Hide the original start-side split button and the tab overview toggle.
+     The GTK layout override supplies a separate new-tab button at the end. */
   window tabbar .start-action splitbutton,
   window tabbar .start-action splitbutton > button,
   window tabbar .start-action splitbutton.flat > button,
@@ -352,9 +361,9 @@ headerbar {
   window tabbar .start-action splitbutton.flat > menubutton > button,
   window tabbar .start-action splitbutton image,
   window tabbar .start-action splitbutton arrow,
-  window tabbar .end-action > box > button:first-child,
-  window tabbar .end-action > box > button.flat:first-child,
-  window tabbar .end-action > box > button:first-child > image {
+  window tabbar .end-action > box > button:not(.new-tab-button),
+  window tabbar .end-action > box > button.flat:not(.new-tab-button),
+  window tabbar .end-action > box > button:not(.new-tab-button) > image {
       min-width: 0;
       min-height: 0;
       padding: 0;
@@ -362,6 +371,26 @@ headerbar {
       border: none;
       opacity: 0;
       -gtk-icon-size: 0px;
+  }
+
+  /* ghostty-tabs.py places this working action directly after the tabs.
+     GTK CSS styles widgets; the launcher supplies their layout. */
+  window tabbar .end-action button.new-tab-button {
+      min-width: var(--action-size);
+      min-height: var(--action-size);
+      margin-right: var(--tab-gap);
+      opacity: 1;
+  }
+
+  window tabbar .end-action button.new-tab-button > image {
+      min-width: 16px;
+      min-height: 16px;
+      -gtk-icon-size: 16px;
+      opacity: 1;
+  }
+
+  window tabbar .end-action button.new-tab-button:hover {
+      background-color: var(--tab-bg-hover);
   }
 
   /* three-dot menu icon: vertical */
