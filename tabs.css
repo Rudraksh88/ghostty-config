@@ -258,17 +258,6 @@ headerbar {
       box-shadow: none;
   }
 
-  /* one tab spans the whole bar: no close button */
-  window tabbar tabbox.single-tab tab button.tab-close-button,
-  window tabbar tabbox.single-tab tab button.tab-close-button > image {
-      opacity: 0;
-      min-width: 0;
-      min-height: 0;
-      padding: 0;
-      margin: 0;
-      -gtk-icon-size: 0px;
-  }
-
   /* Drag icon. libadwaita renders the dragged tab in a separate `dnd`
      toplevel (not under `window`), so restate the pill there. The icon
      floats over arbitrary content, so paint the bar colour under the
