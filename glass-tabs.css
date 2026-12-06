@@ -1,0 +1,103 @@
+/* Liquid-glass tabs, after Rex on macOS: the selected tab is a glass
+   squircle pill with a bell-shaped rim. Loaded after tabs.css, whose layout,
+   label styling and close button it keeps.
+
+   To go back to tabs.css's flat rounded pills, comment out the
+   `gtk-custom-css=~/.config/ghostty/glass-tabs.css` line in
+   ~/.config/ghostty/config.
+
+   The pills are images from assets/glass/tabgen.py, a per-pixel port of the
+   glass-light shader (MusiK's am_glassedge.frag): rim and glow swelling to
+   mid-edge in a cosine bell, the side rim fading toward mid-height, a dark
+   outline down the sides, all on a squircle. Their light, fill, shape and
+   pill height are tuned there, not here; rerun it after changing a value.
+
+   The tabs are a fixed size, so each image is drawn 1:1 in device pixels.
+   That ties them to the 1.5x display scale and to --tab-width and
+   --tab-height below: change those and rerun tabgen.py with the new sizes.
+   The tab box must sit on whole device pixels, so its offset in the bar,
+   (bar - box) / 2, is even: a 32px box in the 44px bar (the 30px pill
+   inside it is placed by tabgen.py), and 30 in the 38px maximized bar.
+   Across, tabs are libadwaita's 215px with its 5px gap: a 220px step, so
+   every tab lands on the same pixel phase. 215px is 322.5 device px; the
+   images are 323 (215.333px), anchored left, with a 322px pill in them.
+   Don't add horizontal margins to tabboxchild: libadwaita then gives the
+   tab less than its width and clips its right edge.
+
+   A capsule track behind the tabs was tried and dropped: its circular ends
+   (CSS can't draw a squircle) didn't sit with the pill's. */
+
+/* Higher specificity than tabs.css's :root and window.maximized tunables. */
+window.window {
+    --tab-width: 215px;                 /* tabgen.py WIDTH; libadwaita's own width */
+    --tab-height: 32px;                 /* tab box: tabgen.py HEIGHTS[''][0] */
+}
+
+window.window.maximized {
+    --tab-height: 30px;                 /* tabgen.py HEIGHTS['-maximized'][0] */
+}
+
+window tabbar tabbox > tabboxchild,
+window tabbar:backdrop tabbox > tabboxchild {
+    margin: calc((var(--tabbar-height) - var(--tab-height)) / 2) 0;
+}
+
+/* The images carry the shape. A squircle reaches past a circular capsule
+   at its shoulders, so no border-radius clip on them. */
+window tabbar tab,
+window tabbar:backdrop tab {
+    border-radius: 0;
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 215.333px 100%;    /* 323 device px: tabgen.py */
+}
+
+window tabbar tab:hover,
+window tabbar:backdrop tab:hover {
+    background-color: transparent;
+    background-image: url("file:///home/rtx/.config/ghostty/assets/glass/tab-hover.png");
+}
+
+window tabbar tab:selected,
+window tabbar tab:selected:hover,
+window tabbar tab:selected:active,
+window tabbar:backdrop tab:selected {
+    background-color: transparent;
+    background-image: url("file:///home/rtx/.config/ghostty/assets/glass/tab-active.png");
+    box-shadow: none;
+}
+
+window.maximized tabbar tab:hover {
+    background-image: url("file:///home/rtx/.config/ghostty/assets/glass/tab-hover-maximized.png");
+}
+
+window.maximized tabbar tab:selected,
+window.maximized tabbar tab:selected:hover,
+window.maximized tabbar tab:selected:active {
+    background-image: url("file:///home/rtx/.config/ghostty/assets/glass/tab-active-maximized.png");
+}
+
+/* One tab spans the whole bar: no pill, as in tabs.css. */
+window tabbar tabbox.single-tab tab,
+window tabbar tabbox.single-tab tab:hover {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+}
+
+/* The drag icon floats over arbitrary content, so its image has the bar
+   colour baked in. Its 12px clip radius sits inside the squircle (which
+   reaches 3.8px in from the box corner at 45 degrees), so the shadow
+   rounds with it and the image isn't cut. Not under `window`, so the
+   window.window sizes don't apply: it is always the normal size. */
+dnd tab {
+    min-width: calc(215px - var(--tab-padding-left) - var(--tab-padding-right));
+    min-height: 32px;
+    border-radius: 12px;
+    background-color: transparent;
+    background-image: url("file:///home/rtx/.config/ghostty/assets/glass/tab-drag.png");
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 215.333px 100%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
