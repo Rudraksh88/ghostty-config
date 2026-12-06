@@ -109,3 +109,44 @@ dnd tab {
     background-size: var(--glass-tab-image-width) 100%;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
+
+/* Separators between tabs, after Rex. AdwTabBox gives each tab one in the
+   5px gap before it and marks it .hidden next to a selected or hovered tab
+   (tabs.css hides them all). It places a separator w px wide at
+   tab x - (5 + w) / 2, rounded down: 3px puts it 4px before the tab, on a
+   whole device pixel. The line inside is drawn by hard gradient stops
+   ending 2px in, where the gap between the two pills is centred. Its width
+   must be whole device pixels: 0.667px (1), 1.333px (2) or 2px (3, the
+   whole box). Its height keeps both ends on whole device rows:
+   (bar - height) / 2 even, so 16px in the 44px bar and 14px maximized. */
+:root {
+    --glass-tab-separator: rgba(255, 255, 255, 0.15);
+    --glass-tab-separator-width: 1.333px;   /* 1 device px; or 1.333px, 2px */
+}
+
+window.window {
+    --glass-tab-separator-height: 16px;
+}
+
+window.window.maximized {
+    --glass-tab-separator-height: 16px;
+}
+
+window tabbar tabbox > separator,
+window tabbar:backdrop tabbox > separator {
+    min-width: 3px;
+    margin: calc((var(--tabbar-height) - var(--glass-tab-separator-height)) / 2) 0;
+    opacity: 1;
+    background-color: transparent;
+    background-image: linear-gradient(to right,
+                                      transparent calc(2px - var(--glass-tab-separator-width)),
+                                      var(--glass-tab-separator) calc(2px - var(--glass-tab-separator-width)),
+                                      var(--glass-tab-separator) 2px,
+                                      transparent 2px);
+    transition: opacity 150ms ease-in-out;
+}
+
+window tabbar tabbox > separator.hidden,
+window tabbar:backdrop tabbox > separator.hidden {
+    opacity: 0;
+}
